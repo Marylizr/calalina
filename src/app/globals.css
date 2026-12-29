@@ -230,3 +230,13 @@ main :where(article, figure, img, video) {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Warm plaster with a fine crossweave behind the Latin pantry. */
+.market-home .market-latin, .latin-pantry {
+  background-color: #efdbc3;
+  background-image:
+    repeating-linear-gradient(3deg, transparent 0 4px, rgb(114 69 44 / 5%) 4px 5px),
+    repeating-linear-gradient(93deg, transparent 0 5px, rgb(255 250 235 / 22%) 5px 6px),
+    linear-gradient(118deg, #fcf2df 0%, #efddc5 54%, #dbad94 100%);
+  background-size: auto;
+}

@@ -1,0 +1,40 @@
+calalina-motion{display:contents}
+@media(prefers-reduced-motion:no-preference){
+  calalina-motion[data-motion] [data-scroll-item]{
+    animation:none;
+    --phase:0;
+    --edge:0;
+  }
+  calalina-motion[data-motion] [data-scroll-item="heading"]{
+    transform-origin: left center;
+    translate:calc(var(--phase) * clamp(6px, 1.8vw, 26px)) calc(var(--phase) * clamp(34px, 6vh, 68px));
+    scale:calc(1 - var(--edge) * .14);
+    opacity:calc(1 - var(--edge) * .23);
+  }
+  calalina-motion[data-motion] [data-scroll-item="panel"]{
+    translate:calc(var(--phase)*var(--side)*14px) calc(var(--phase)*72px);
+    rotate:calc(var(--phase)*var(--side)*1.6deg);
+    scale:calc(1 - var(--edge)*.055);
+    opacity:calc(1 - var(--edge)*.48);
+  }
+  calalina-motion[data-motion] [data-scroll-item="detail"]{
+    translate:0 calc(var(--phase)*24px);
+    opacity:calc(1 - var(--edge)*.6);
+  }
+  calalina-motion[data-motion] [data-scroll-item]:is(:focus-visible,:focus-within){
+    clip-path:none;translate:none;scale:1;rotate:none;opacity:1;
+  }
+  .market-home{overflow-x:clip}
+  .market-scene{translate:0 var(--scene-travel,0px)}
+
+  .market-hero-copy h1{animation:market-headline-in 1s cubic-bezier(.22,.7,.25,1) backwards!important}
+  @keyframes market-headline-in{from{opacity:.12;transform:translate(-.3em,.55em)}to{opacity:1;transform:none}}
+  calalina-motion[data-motion] .market-hero .market-actions[data-in-view] .market-button{
+    animation:market-action-in .95s cubic-bezier(.2,.72,.24,1) .1s backwards;
+  }
+  @keyframes market-action-in{
+    from{transform:translateX(calc(-100% - 6vw));opacity:.15}
+    to{transform:translateX(0);opacity:1}
+  }
+  .market-scene:not([data-ready]) .berry{visibility:hidden}
+}

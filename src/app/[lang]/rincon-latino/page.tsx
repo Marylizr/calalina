@@ -1,3 +1,5 @@
+import "./latin-bento.css";
+import { LatinVideo } from "@/components/sections/LatinVideo";
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -18,7 +20,6 @@ const galleryImages = [
   "latino2",
   "latino3",
   "latino4",
-  "latino5",
   "latino6",
   "latino7",
   "latino8",
@@ -191,7 +192,7 @@ export default async function RinconLatinoPage({ params }: RinconLatinoPageProps
   return (
     <>
       <Header locale={locale} navItems={siteContent.navItems} content={siteContent.header} />
-      <main className="brick-section-soft">
+      <main className="latin-pantry">
         <section className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-20 lg:grid-cols-[0.95fr_1.05fr] lg:px-8">
           <div>
             <p className="inline-flex rounded-full bg-white/80 px-4 py-2 text-sm font-black text-[var(--color-deep-green)] shadow-sm">
@@ -235,17 +236,8 @@ export default async function RinconLatinoPage({ params }: RinconLatinoPageProps
           </div>
 
           <div className="relative">
-            <div className="relative min-h-[440px] overflow-hidden rounded-[2rem] border-[8px] border-white/80 bg-white shadow-[0_28px_64px_rgba(117,64,28,0.25)] sm:min-h-[620px]">
-              <Image
-                src={galleryImages[0]}
-                alt={content.imageAlt}
-                fill
-                priority
-                sizes="(max-width: 1024px) 100vw, 50vw"
-                className="object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-6 left-5 right-5 rotate-[-1.5deg] rounded-2xl bg-[var(--color-chalkboard-black)] px-5 py-4 text-center text-white shadow-[0_16px_30px_rgba(30,30,26,0.3)] sm:left-10 sm:right-10">
+            <LatinVideo className="latin-feature-film" label={content.title} />
+            <div className="relative mx-5 -mt-2 rotate-[-1.5deg] rounded-2xl bg-[var(--color-chalkboard-black)] px-5 py-4 text-center text-white shadow-[0_16px_30px_rgba(30,30,26,0.3)] sm:mx-10">
               <p className="chalk-hand text-2xl leading-none sm:text-3xl">
                 {content.galleryTitle}
               </p>
@@ -292,19 +284,14 @@ export default async function RinconLatinoPage({ params }: RinconLatinoPageProps
               </ul>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <div className="latin-bento">
               {galleryImages.map((image, index) => (
-                <div
-                  key={image}
-                  className={`relative overflow-hidden rounded-[1.25rem] border-4 border-white/80 bg-white shadow-[0_14px_30px_rgba(117,64,28,0.16)] ${
-                    index === 1 || index === 6 ? "aspect-[3/4]" : "aspect-square"
-                  }`}
-                >
+                <div key={image} className="latin-bento-tile">
                   <Image
                     src={image}
                     alt={`${content.imageAlt} ${index + 1}`}
                     fill
-                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 220px"
+                    sizes="(max-width: 1023px) 95vw, 480px"
                     className="object-cover transition duration-500 hover:scale-105"
                   />
                 </div>

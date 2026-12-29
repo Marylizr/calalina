@@ -13,6 +13,13 @@ type BlogTipsSectionProps = {
   locale: Locale;
 };
 
+const coverBySlug: Record<string, string> = {
+  "nevera-si-o-no-que-guardem-i-que-no": "/images/gallery/calalina/g17.png",
+  "fruita-de-temporada-que-mengem-cada-mes": "/images/gallery/calalina/g6.png",
+  "com-conservar-les-verdures-fresques-mes-temps": "/images/gallery/calalina/g28.png",
+  "idees-rapides-amb-productes-del-mercat": "/images/gallery/calalina/g12.png",
+};
+
 export async function BlogTipsSection({ content, locale }: BlogTipsSectionProps) {
   const posts = await getPublishedBlogPosts(locale, 4);
 
@@ -30,7 +37,7 @@ export async function BlogTipsSection({ content, locale }: BlogTipsSectionProps)
               title={tip.title}
               category={tip.category}
               excerpt={tip.excerpt}
-              image={tip.coverImage}
+              image={tip.id.startsWith("fallback-") ? coverBySlug[tip.slug] ?? tip.coverImage : tip.coverImage}
               href={`/${locale}/consells/${tip.slug}`}
               readMore={content.readMore}
             />

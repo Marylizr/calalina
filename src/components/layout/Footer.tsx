@@ -1,3 +1,4 @@
+import { market } from "@/data/market";
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
@@ -7,6 +8,7 @@ const LOGO_SRC = "/images/brand/logo.png";
 
 type FooterProps = {
   locale: Locale;
+  marketHome?: boolean;
   content: {
     tagline: string;
     columns: { title: string; links: string[] }[];
@@ -19,7 +21,7 @@ type FooterProps = {
   };
 };
 
-export function Footer({ locale, content }: FooterProps) {
+export function Footer({ locale, content, marketHome }: FooterProps) {
   return (
     <footer className="bg-[var(--color-dark-ink)] text-white">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_1.4fr_1fr] lg:px-8">
@@ -81,7 +83,7 @@ export function Footer({ locale, content }: FooterProps) {
         </form>
       </div>
       <div className="border-t border-white/10 px-4 py-5 text-center text-sm text-white/62">
-        <p>{content.copyright}</p>
+        {marketHome || locale === "ca" ? <p>{market[locale].credit} · pixelTrend</p> : <><p>{content.copyright}</p>
         <p className="mt-2">
           Powered by:{" "}
           <a
@@ -92,7 +94,7 @@ export function Footer({ locale, content }: FooterProps) {
           >
             PixelTrend Studio LLC
           </a>
-        </p>
+        </p></>}
       </div>
     </footer>
   );

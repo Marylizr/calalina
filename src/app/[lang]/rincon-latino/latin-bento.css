@@ -1,0 +1,44 @@
+.latin-feature-film {
+  display: block;
+  width: min(100%, 28rem);
+  margin-inline: auto;
+  aspect-ratio: 1378 / 1896;
+  object-fit: cover;
+  border-radius: 1.65rem;
+  box-shadow: 0 18px 42px -15px #47271075;
+}
+
+.latin-bento {
+  display: grid;
+  align-self: start;
+  container-type: inline-size;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "a b" "a c" "d d" "e f" "g g";
+  gap: clamp(.65rem, 1.3vw, 1rem);
+}
+
+.latin-bento-tile {
+  position: relative;
+  min-height: clamp(7rem, 34cqi, 13rem);
+  overflow: hidden;
+  border-radius: clamp(.95rem, 2vw, 1.5rem);
+  border: 1px solid #fff9;
+  background: #e9dac7;
+  box-shadow: 0 2px 4px #40271020, 0 12px 22px -10px #46281065;
+}
+
+.latin-bento-tile:nth-child(1) { grid-area: a; }
+.latin-bento-tile:nth-child(2) { grid-area: b; }
+.latin-bento-tile:nth-child(3) { grid-area: c; }
+.latin-bento-tile:nth-child(4) { grid-area: d; }
+.latin-bento-tile:nth-child(5) { grid-area: e; }
+.latin-bento-tile:nth-child(6) { grid-area: f; }
+.latin-bento-tile:nth-child(7) { grid-area: g; }
+
+@media (min-width: 700px) {
+  .latin-bento {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas: "a a b" "a a c" "d e f" "g g f";
+  }
+  .latin-bento-tile { min-height: clamp(8rem, 22cqi, 12rem); }
+}

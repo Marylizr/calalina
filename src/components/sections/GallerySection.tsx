@@ -18,7 +18,7 @@ export async function GallerySection({ content, locale }: GallerySectionProps) {
     <section id="galeria" className="brick-section-soft py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {items.length > 0 ? (
-          <GalleryCarousel label={content.label} title={content.title} items={items} />
+          <GalleryCarousel locale={locale} label={content.label} title={content.title} items={items} />
         ) : (
           <div>
             <p className="text-xs font-black uppercase tracking-[0.18em] text-[var(--color-deep-green)]">

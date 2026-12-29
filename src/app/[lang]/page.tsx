@@ -1,12 +1,11 @@
+import { market } from "@/data/market";
+import { MarketFront } from "@/components/sections/MarketFront";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { AboutSection } from "@/components/sections/AboutSection";
 import { BlogTipsSection } from "@/components/sections/BlogTipsSection";
 import { FeaturedProductsSection } from "@/components/sections/FeaturedProductsSection";
 import { GallerySection } from "@/components/sections/GallerySection";
-import { HeroSection } from "@/components/sections/HeroSection";
 import { LocationSection } from "@/components/sections/LocationSection";
-import { OfferSection } from "@/components/sections/OfferSection";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { getSiteContent, isLocale, locales, type Locale } from "@/data/site";
@@ -90,23 +89,22 @@ export default async function LocalizedHome({ params }: LocalizedPageProps) {
   };
 
   return (
-    <>
-      <Header locale={locale} navItems={content.navItems} content={content.header} />
+    <div className="market-home" lang={locale}>
+      <Header locale={locale} navItems={["#inici", "#botiga", "#productes", "#raco-llati"].map((href, i) => ({
+        href, label: market[locale].nav[i],
+      }))} content={content.header} />
       <main>
-        <HeroSection content={content.hero} />
-        <AboutSection content={content.about} />
-        <OfferSection content={content.offer} />
+        <MarketFront locale={locale} />
         <FeaturedProductsSection content={content.products} locale={locale} />
-        <div id="raco-llati" className="scroll-mt-24" aria-hidden="true" />
         <BlogTipsSection content={content.blog} locale={locale} />
         <GallerySection content={content.gallery} locale={locale} />
         <LocationSection locale={locale} content={content.location} />
       </main>
-      <Footer locale={locale} content={content.footer} />
+      <Footer marketHome locale={locale} content={content.footer} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessJsonLd) }}
       />
-    </>
+    </div>
   );
 }
